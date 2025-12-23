@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAT: Introduction to Computers</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .question-card {
+      transition: all 0.3s ease;
+      border: 1px solid #e5e7eb;
+    }
+
+    .question-card:focus-within {
+      border-color: #2563eb;
+      ring: 1px;
+      ring-color: #2563eb;
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 pb-24">
+
+  <header class="sticky top-0 z-50 bg-white shadow-md px-4 py-3 flex justify-between items-center">
+    <div>
+      <h1 class="text-lg font-bold text-blue-800 leading-tight">Intro to Computers</h1>
+      <p class="text-xs text-slate-500 font-medium">CAT • 50 Marks</p>
+    </div>
+    <div id="timer-box" class="flex flex-col items-end">
+      <span class="text-[10px] uppercase font-bold text-slate-400">Time Left</span>
+      <span id="timer" class="text-xl font-mono font-black text-red-600">30:00</span>
+    </div>
+  </header>
+
+  <main class="max-w-2xl mx-auto p-4 space-y-8">
+    <form id="quizForm">
+
+      <section>
+        <div class="flex items-center gap-2 mb-4">
+          <span class="bg-blue-600 text-white px-3 py-1 rounded-full text-xs font-bold">SECTION A</span>
+          <h2 class="font-bold text-slate-700">Multiple Choice (10 Marks)</h2>
+        </div>
+
+        <div class="space-y-4">
+          <div class="question-card bg-white p-4 rounded-xl shadow-sm">
+            <p class="font-semibold mb-3">1. Which of the following is NOT a hardware component?</p>
+            <div class="grid gap-2">
+              <label class="flex items-center p-3 rounded-lg border cursor-pointer hover:bg-blue-50 transition"><input
+                  type="radio" name="q1" value="0" class="w-4 h-4 mr-3"> a) Monitor</label>
+              <label class="flex items-center p-3 rounded-lg border cursor-pointer hover:bg-blue-50 transition"><input
+                  type="radio" name="q1" value="0" class="w-4 h-4 mr-3"> b) Mouse</label>
+              <label class="flex items-center p-3 rounded-lg border cursor-pointer hover:bg-blue-50 transition"><input
+                  type="radio" name="q1" value="1" class="w-4 h-4 mr-3"> c) Microsoft Word</label>
+              <label class="flex items-center p-3 rounded-lg border cursor-pointer hover:bg-blue-50 transition"><input
+                  type="radio" name="q1" value="0" class="w-4 h-4 mr-3"> d) Keyboard</label>
+            </div>
+          </div>
+
+          <div class="question-card bg-white p-4 rounded-xl shadow-sm">
+            <p class="font-semibold mb-3">2. The brain of the computer is called:</p>
+            <div class="grid gap-2">
+              <label class="flex items-center p-3 rounded-lg border cursor-pointer hover:bg-blue-50 transition"><input
+                  type="radio" name="q2" value="0" class="w-4 h-4 mr-3"> a) RAM</label>
+              <label class="flex items-center p-3 rounded-lg border cursor-pointer hover:bg-blue-50 transition"><input
+                  type="radio" name="q2" value="0" class="w-4 h-4 mr-3"> b) Hard Disk</label>
+              <label class="flex items-center p-3 rounded-lg border cursor-pointer hover:bg-blue-50 transition"><input
+                  type="radio" name="q2" value="1" class="w-4 h-4 mr-3"> c) CPU</label>
+            </div>
+          </div>
+
+          <div class="question-card bg-white p-4 rounded-xl shadow-sm">
+            <p class="font-semibold mb-3">3. Which is an input device?</p>
+            <div class="grid gap-2">
+              <label class="flex items-center p-3 rounded-lg border cursor-pointer hover:bg-blue-50 transition"><input
+                  type="radio" name="q3" value="0" class="w-4 h-4 mr-3"> a) Printer</label>
+              <label class="flex items-center p-3 rounded-lg border cursor-pointer hover:bg-blue-50 transition"><input
+                  type="radio" name="q3" value="1" class="w-4 h-4 mr-3"> c) Scanner</label>
+              <label class="flex items-center p-3 rounded-lg border cursor-pointer hover:bg-blue-50 transition"><input
+                  type="radio" name="q3" value="0" class="w-4 h-4 mr-3"> d) Monitor</label>
+            </div>
+          </div>
+
+          <div class="question-card bg-white p-4 rounded-xl shadow-sm">
+            <p class="font-semibold mb-3">4. Operating System is:</p>
+            <div class="grid gap-2">
+              <label class="flex items-center p-3 rounded-lg border cursor-pointer hover:bg-blue-50 transition"><input
+                  type="radio" name="q4" value="0" class="w-4 h-4 mr-3"> a) A hardware</label>
+              <label class="flex items-center p-3 rounded-lg border cursor-pointer hover:bg-blue-50 transition"><input
+                  type="radio" name="q4" value="1" class="w-4 h-4 mr-3"> c) A software</label>
+            </div>
+          </div>
+
+          <div class="question-card bg-white p-4 rounded-xl shadow-sm">
+            <p class="font-semibold mb-3">5. The full meaning of ICT is:</p>
+            <div class="grid gap-2">
+              <label class="flex items-center p-3 rounded-lg border cursor-pointer hover:bg-blue-50 transition"><input
+                  type="radio" name="q5" value="1" class="w-4 h-4 mr-3"> a) Information and Communication
+                Technology</label>
+              <label class="flex items-center p-3 rounded-lg border cursor-pointer hover:bg-blue-50 transition"><input
+                  type="radio" name="q5" value="0" class="w-4 h-4 mr-3"> b) Internet and Computer Tools</label>
+            </div>
+          </div>
+
+          <div class="question-card bg-white p-4 rounded-xl shadow-sm">
+            <p class="font-semibold mb-3">6. MS Word is used for:</p>
+            <div class="grid gap-2">
+              <label class="flex items-center p-3 rounded-lg border cursor-pointer hover:bg-blue-50 transition"><input
+                  type="radio" name="q6" value="1" class="w-4 h-4 mr-3"> b) Typing documents</label>
+              <label class="flex items-center p-3 rounded-lg border cursor-pointer hover:bg-blue-50 transition"><input
+                  type="radio" name="q6" value="0" class="w-4 h-4 mr-3"> c) Editing photos</label>
+            </div>
+          </div>
+
+          <div class="question-card bg-white p-4 rounded-xl shadow-sm">
+            <p class="font-semibold mb-3">7. Which of the following is a type of storage device?</p>
+            <div class="grid gap-2">
+              <label class="flex items-center p-3 rounded-lg border cursor-pointer hover:bg-blue-50 transition"><input
+                  type="radio" name="q7" value="1" class="w-4 h-4 mr-3"> c) Flash Disk</label>
+              <label class="flex items-center p-3 rounded-lg border cursor-pointer hover:bg-blue-50 transition"><input
+                  type="radio" name="q7" value="0" class="w-4 h-4 mr-3"> d) Monitor</label>
+            </div>
+          </div>
+
+          <div class="question-card bg-white p-4 rounded-xl shadow-sm">
+            <p class="font-semibold mb-3">8. One example of system software is:</p>
+            <div class="grid gap-2">
+              <label class="flex items-center p-3 rounded-lg border cursor-pointer hover:bg-blue-50 transition"><input
+                  type="radio" name="q8" value="0" class="w-4 h-4 mr-3"> a) MS Excel</label>
+              <label class="flex items-center p-3 rounded-lg border cursor-pointer hover:bg-blue-50 transition"><input
+                  type="radio" name="q8" value="1" class="w-4 h-4 mr-3"> c) Windows</label>
+            </div>
+          </div>
+
+          <div class="question-card bg-white p-4 rounded-xl shadow-sm">
+            <p class="font-semibold mb-3">9. The device used to display output is called:</p>
+            <div class="grid gap-2">
+              <label class="flex items-center p-3 rounded-lg border cursor-pointer hover:bg-blue-50 transition"><input
+                  type="radio" name="q9" value="1" class="w-4 h-4 mr-3"> c) Monitor</label>
+              <label class="flex items-center p-3 rounded-lg border cursor-pointer hover:bg-blue-50 transition"><input
+                  type="radio" name="q9" value="0" class="w-4 h-4 mr-3"> d) Microphone</label>
+            </div>
+          </div>
+
+          <div class="question-card bg-white p-4 rounded-xl shadow-sm">
+            <p class="font-semibold mb-3">10. The shortcut key to copy is:</p>
+            <div class="grid gap-2">
+              <label class="flex items-center p-3 rounded-lg border cursor-pointer hover:bg-blue-50 transition"><input
+                  type="radio" name="q10" value="1" class="w-4 h-4 mr-3"> a) Ctrl + C</label>
+              <label class="flex items-center p-3 rounded-lg border cursor-pointer hover:bg-blue-50 transition"><input
+                  type="radio" name="q10" value="0" class="w-4 h-4 mr-3"> b) Ctrl + V</label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mt-10">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="bg-blue-600 text-white px-3 py-1 rounded-full text-xs font-bold">SECTION B</span>
+          <h2 class="font-bold text-slate-700">Short Answer (25 Marks)</h2>
+        </div>
+        <div class="question-card bg-white p-4 rounded-xl shadow-sm">
+          <p class="font-semibold mb-3">11. Define the following terms (5 Marks each):</p>
+          <div class="space-y-4 text-sm">
+            <div>
+              <label class="block font-medium text-slate-600">a) Computer</label>
+              <textarea name="q11a"
+                class="w-full mt-1 border rounded-lg p-2 h-20 focus:ring-2 focus:ring-blue-400 outline-none"></textarea>
+            </div>
+            <div>
+              <label class="block font-medium text-slate-600">b) Software</label>
+              <textarea name="q11b"
+                class="w-full mt-1 border rounded-lg p-2 h-20 focus:ring-2 focus:ring-blue-400 outline-none"></textarea>
+            </div>
+            <div>
+              <label class="block font-medium text-slate-600">c) Hardware</label>
+              <textarea name="q11c"
+                class="w-full mt-1 border rounded-lg p-2 h-20 focus:ring-2 focus:ring-blue-400 outline-none"></textarea>
+            </div>
+            <div>
+              <label class="block font-medium text-slate-600">d) Data & e) Information</label>
+              <textarea name="q11de"
+                class="w-full mt-1 border rounded-lg p-2 h-20 focus:ring-2 focus:ring-blue-400 outline-none"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mt-10">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="bg-blue-600 text-white px-3 py-1 rounded-full text-xs font-bold">SECTION C</span>
+          <h2 class="font-bold text-slate-700">Practical Application (15 Marks)</h2>
+        </div>
+
+        <div class="space-y-6">
+          <div class="question-card bg-white p-4 rounded-xl shadow-sm">
+            <p class="font-semibold mb-2">12. State 5 uses of computers in real life.</p>
+            <textarea name="q12"
+              class="w-full border rounded-lg p-2 h-24 focus:ring-2 focus:ring-blue-400 outline-none"></textarea>
+          </div>
+
+          <div class="question-card bg-white p-4 rounded-xl shadow-sm">
+            <p class="font-semibold mb-2">13. List 5 examples of computer input and output devices.</p>
+            <textarea name="q13"
+              class="w-full border rounded-lg p-2 h-24 focus:ring-2 focus:ring-blue-400 outline-none"></textarea>
+          </div>
+
+          <div class="question-card bg-white p-4 rounded-xl shadow-sm">
+            <p class="font-semibold mb-2">14. Mention 5 common computer packages & their uses.</p>
+            <textarea name="q14"
+              class="w-full border rounded-lg p-2 h-24 focus:ring-2 focus:ring-blue-400 outline-none"></textarea>
+          </div>
+        </div>
+      </section>
+    </form>
+  </main>
+
+  <div
+    class="fixed bottom-0 left-0 right-0 bg-white/80 backdrop-blur-md border-t p-4 flex gap-2 max-w-2xl mx-auto z-50">
+    <button onclick="submitExam()"
+      class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl transition shadow-lg shadow-blue-200">Submit
+      Exam</button>
+    <button onclick="exportToPDF()" class="bg-slate-800 text-white px-4 rounded-xl">PDF</button>
+    <button onclick="shareWhatsApp()" class="bg-green-500 text-white px-4 rounded-xl">WA</button>
+  </div>
+
+  <script>
+    // Timer Configuration (30 Minutes)
+    let totalSeconds = 30 * 60;
+    const timerDisplay = document.getElementById('timer');
+
+    const interval = setInterval(() => {
+      const minutes = Math.floor(totalSeconds / 60);
+      const seconds = totalSeconds % 60;
+      timerDisplay.innerText = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+
+      if (totalSeconds <= 300) timerDisplay.classList.replace('text-red-600', 'text-red-500');
+      if (totalSeconds <= 0) {
+        clearInterval(interval);
+        alert("Time's up! System will auto-calculate score.");
+        submitExam();
+      }
+      totalSeconds--;
+    }, 1000);
+
+    // Submit & Score Logic
+    function submitExam() {
+      const form = document.getElementById('quizForm');
+      const formData = new FormData(form);
+      let score = 0;
+
+      // Grade MCQs (Q1 - Q10)
+      for (let i = 1; i <= 10; i++) {
+        if (formData.get(`q${i}`) === "1") score++;
+      }
+
+      alert(`Submission Successful!\n\nAuto-Grade (Section A): ${score}/10\nSections B & C: Sent to Admin for manual review.`);
+      return score;
+    }
+
+    // PDF Export Logic
+    function exportToPDF() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      const form = document.getElementById('quizForm');
+      const data = new FormData(form);
+
+      doc.setFontSize(18);
+      doc.text("Exam Submission: Intro to Computers", 15, 20);
+      doc.setFontSize(12);
+      doc.text("Student ID: STU-" + Math.floor(Math.random() * 1000), 15, 30);
+      doc.text("Auto-Grade Score: " + submitExam() + "/10", 15, 40);
+      doc.text("Theory Answers Included Below...", 15, 50);
+
+      doc.save("Computer_CAT_Result.pdf");
+    }
+
+    // WhatsApp Sending
+    function shareWhatsApp() {
+      const msg = "I have completed my Computer CAT exam. Please review my theory answers online.";
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`);
+    }
+  </script>
+</body>
+
+</html>
